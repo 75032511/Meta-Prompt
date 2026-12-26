@@ -1,0 +1,6 @@
+interface:
+  display_name: "Meta-Prompt · 元提示词"
+  short_description: "从自然语言澄清关键目标，设计可验收交付，并在授权范围内执行和验证。"
+  default_prompt: "用 $meta-prompt 帮我把这个想法变成可验收的交付。"
+policy:
+  allow_implicit_invocation: true
