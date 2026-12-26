@@ -21,6 +21,8 @@ Use **Lite** as your daily default (the sole implicit auto-trigger entry). Step 
 
 *(Note: The packaged skill rules, prompts, and detailed docs inside `v2.5/` are currently written in Chinese. They work cleanly with multilingual frontier models across Codex, Claude Code, and other Agent Skills hosts.)*
 
+![Meta-Prompt 2.5.0 Zero-Hint Comparison](assets/hero-comparison-en.png)
+
 ---
 
 ## 1. Introduction

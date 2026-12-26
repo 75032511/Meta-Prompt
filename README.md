@@ -21,6 +21,8 @@
 
 日常任务用 Lite（唯一隐式自动入口），高返工或重耦合任务按需进入 Pro。Full 是包含两个独立技能、可选极简路由配置与中文文档的安装包，不是第三种运行模式。
 
+![Meta-Prompt 2.5.0 对比示意图](assets/hero-comparison-zh.png)
+
 ---
 
 ## 一、项目简介 | Introduction
