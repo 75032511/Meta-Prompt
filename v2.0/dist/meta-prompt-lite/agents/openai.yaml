@@ -1,5 +1,0 @@
-interface:
-  display_name: "Meta-Prompt Lite"
-  short_description: "按需澄清与动态确认，复杂任务说明升级收益并等待用户选择。"
-policy:
-  allow_implicit_invocation: true

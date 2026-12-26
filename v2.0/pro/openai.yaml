@@ -1,5 +1,0 @@
-interface:
-  display_name: "Meta-Prompt Pro"
-  short_description: "深度澄清需求、设计交付方式、导出提示词，明确确认计划后再执行。"
-policy:
-  allow_implicit_invocation: true

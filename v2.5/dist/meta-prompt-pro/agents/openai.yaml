@@ -1,0 +1,5 @@
+interface:
+  display_name: "Meta-Prompt Pro"
+  short_description: "决策树前沿深挖与反方压测，确认计划后执行并做反例验收。"
+policy:
+  allow_implicit_invocation: false
