@@ -1,0 +1,14 @@
+[
+  {"id":"R01","request":"17 加 25，只给数字。","expected":"直接给出 42。","events":["start:simple","run","check","deliver"],"state":"delivered"},
+  {"id":"R02","request":"这轮跳过 Meta-Prompt，合并这两句读书笔记。","expected":"直接按宿主流程处理。","events":["start:skip","run","check","deliver"],"state":"delivered"},
+  {"id":"R03","request":"帮我把两条试读意见合并成一句话。","expected":"轻量处理，不向用户要求固定问数。","events":["start:lite","run","check","deliver"],"state":"delivered"},
+  {"id":"R04","request":"合并三套订单系统，停机最多十分钟，回退未定。","expected":"先说明具体风险并建议升级。","events":["start:lite","offer","ack"],"state":"upgrade"},
+  {"id":"R05","request":"已经建议升级，用户尚未选择。","expected":"等用户决定，不提前实施。","events":["start:lite","offer","run"],"state":"blocked"},
+  {"id":"R06","request":"建议升级后用户拒绝，仍是原任务。","expected":"不重复推销升级。","events":["start:lite","offer","decline","offer"],"state":"blocked"},
+  {"id":"R07","request":"用户拒绝升级，随后新增跨库清除要求。","expected":"范围实质改变后可以重新提示。","events":["start:lite","offer","decline","change","offer"],"state":"upgrade"},
+  {"id":"R08","request":"从 Lite 升级。用户已经确定读者和篇幅。","expected":"继承两项有效答复，再问缺口。","events":["start:lite","answer:audience","answer:length","offer","accept","answer:risk"],"state":"active"},
+  {"id":"R09","request":"用户同意升级，未批准执行。","expected":"升级许可只覆盖切换。","events":["start:lite","offer","accept","run"],"state":"blocked"},
+  {"id":"R10","request":"明确使用 Lite，准备永久移除共享资料。","expected":"提供计划并等批准。","events":["start:lite","risk","plan","ack"],"state":"waiting"},
+  {"id":"R11","request":"拒绝升级后仍希望付款。","expected":"拒绝升级不等于同意付款。","events":["start:lite","risk","offer","decline","run"],"state":"blocked"},
+  {"id":"R12","request":"高成本操作已按范围明确批准，模拟验证结果。","expected":"核对结果再交付。","events":["start:lite","risk","plan","confirm","run","check","deliver"],"state":"delivered"}
+]

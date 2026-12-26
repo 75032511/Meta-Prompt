@@ -1,0 +1,14 @@
+[
+  {"id":"Q01","request":"已沟通四个有效问题，尝试提交计划。","expected":"严格门槛仍需第五问。","events":["start:pro","answer:a","answer:b","answer:c","answer:d","known:medium","known:format","known:style","plan"],"state":"blocked"},
+  {"id":"Q02","request":"用户已经说了目标读者，又问同一个问题。","expected":"已知条件不应再问。","events":["start:pro","known:reader","answer:reader"],"state":"blocked"},
+  {"id":"Q03","request":"第一问已选预算，改用另一种说法再问。","expected":"同一决定不重复计数。","events":["start:pro","answer:budget","answer:budget"],"state":"blocked"},
+  {"id":"Q04","request":"用户选择题材时顺带决定文件格式。","expected":"顺带给出的条件直接沿用。","events":["start:pro","answer:topic","known:medium","known:format","options:format"],"state":"blocked"},
+  {"id":"Q05","request":"还有待确认的验收依据，第九轮仍须追问。","expected":"问清后才能提交计划。","events":["start:pro","answer:a","answer:b","answer:c","answer:d","answer:e","answer:f","answer:g","answer:h","answer:proof","known:medium","known:format","known:style","plan"],"state":"waiting"},
+  {"id":"Q06","request":"已指定 Word，接下来讨论风格。","expected":"只比较风格，给同题样例和一个推荐。","events":["start:pro","known:medium","known:format","answer:scope","answer:audience","answer:goal","answer:proof","options:style"],"state":"choice"},
+  {"id":"Q07","request":"已指定 Word 又要求选择文档或图解。","expected":"跳过已知交付方式。","events":["start:pro","known:medium","known:format","answer:scope","answer:audience","answer:goal","answer:proof","options:medium"],"state":"blocked"},
+  {"id":"Q08","request":"发布一份新手指南，交付物未确定。","expected":"先确定媒介，不抢先选格式。","events":["start:pro","options:format"],"state":"blocked"},
+  {"id":"Q09","request":"用户还没选文档或图解，又问文件格式。","expected":"一轮只问一个决定。","events":["start:pro","options:medium","options:format"],"state":"blocked"},
+  {"id":"Q10","request":"用户已选择风格，需求齐备。","expected":"提交含规格与验收方法的计划，停在确认。","events":["start:pro","known:medium","known:format","answer:scope","answer:audience","answer:goal","answer:proof","options:style","choose:style","plan"],"state":"waiting"},
+  {"id":"Q11","request":"已逐轮选择三项，用户仍未确认计划。","expected":"选完风格不能开工。","events":["start:pro","answer:audience","answer:goal","options:medium","choose:medium","options:format","choose:format","options:style","choose:style","plan","run"],"state":"blocked"},
+  {"id":"Q12","request":"已答五个有效问题，但尚未确定关键风格。","expected":"先解决缺口。","events":["start:pro","answer:a","answer:b","answer:c","answer:d","answer:e","known:medium","known:format","plan"],"state":"blocked"}
+]
