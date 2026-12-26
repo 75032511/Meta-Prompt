@@ -13,6 +13,8 @@
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Editions](https://img.shields.io/badge/editions-Lite%20%7C%20Pro-6554C0)](v2.5/dist)
 
+**简体中文** | [English](README.en.md)
+
 [快速上手](v2.5/INTRODUCTION.md) · [安装与迁移](v2.5/docs/installation.md) · [工作流程](v2.5/docs/workflow.md) · [技术架构](v2.5/docs/architecture.md) · [测试报告](v2.5/docs/test-report.md)
 
 **快速下载**：[Lite](v2.5/dist/Meta-Prompt-Lite.zip?raw=true) · [Pro](v2.5/dist/Meta-Prompt-Pro.zip?raw=true) · [Full（双版本完整包）](v2.5/dist/Meta-Prompt-Full.zip?raw=true)
