@@ -1,20 +1,64 @@
 # Meta-Prompt
 
-**Current version 3.0.0** · [简体中文](README.md) · [MIT](LICENSE)
+**Goal-Driven Agent Collaboration**  
+*Clarify the intended result, agree on key decisions, and verify the deliverable.*
 
-Meta-Prompt provides two Agent Skills for clarifying how a result will be used, planning its delivery, and checking the outcome. Use Lite for everyday work and Pro for work that benefits from explicit approval and scoped verification.
+[![Version 3.0.0](https://img.shields.io/badge/version-3.0.0-blue)](https://github.com/75032511/Meta-Prompt/releases/tag/v3.0.0)
+[![MIT License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![Lite and Pro](https://img.shields.io/badge/editions-Lite%20%7C%20Pro-6554C0)](v3.0.0/README.md)
 
-| Download | Use |
+[简体中文](README.md) | **English**
+
+[Installation and rollback (ZH)](v3.0.0/README.md) · [Release notes (ZH)](https://github.com/75032511/Meta-Prompt/releases/tag/v3.0.0) · [Previous version 2.5.0](v2.5/README.md)
+
+**Direct downloads**  
+[Lite](https://github.com/75032511/Meta-Prompt/releases/download/v3.0.0/Meta-Prompt-3.0.0-Lite.zip) · [Pro](https://github.com/75032511/Meta-Prompt/releases/download/v3.0.0/Meta-Prompt-3.0.0-Pro.zip) · [Full, both editions](https://github.com/75032511/Meta-Prompt/releases/download/v3.0.0/Meta-Prompt-3.0.0-Full.zip) · [SHA-256 checksums](https://github.com/75032511/Meta-Prompt/releases/download/v3.0.0/SHA256SUMS.txt)
+
+---
+
+## 1. Introduction
+
+Meta-Prompt is a Chinese-language Agent Skill for collaborating from the first request through final verification. Start with your goal and any materials you already have. The assistant checks available evidence and asks about gaps that could change the plan or deliverable.
+
+Version 3.0.0 provides two independently installable editions, **Lite** and **Pro**. Start with Lite for everyday, learning, office, and development tasks. Select Pro for work that involves complex constraints, state recovery, or explicit per-task approval. Full packages both skill directories.
+
+## 2. Motivation
+
+| Pain point | How 3.0.0 handles it |
 | --- | --- |
-| [Lite](v3.0.0/dist/Meta-Prompt-3.0.0-Lite.zip?raw=true) | Everyday, learning, office, and development tasks |
-| [Pro](v3.0.0/dist/Meta-Prompt-3.0.0-Pro.zip?raw=true) | Per-task approval, on-demand references, and verification tools |
-| [Full](v3.0.0/dist/Meta-Prompt-3.0.0-Full.zip?raw=true) | Both skills |
+| The source material is clear but the delivered format is hard to use | Confirm the use case and the requirements that affect delivery |
+| Decisions are spread across turns, and accepting an option requires restating the request | Group independent questions when appropriate. When there is a grounded recommendation, present a numbered card and let the user reply `按推荐` (go with the recommendation) |
+| A clarification choice is settled while execution still needs approval | Pro presents the current plan and waits for separate, explicit approval |
+| Old requests can be replayed after a restore | Check that the restored instance receives a fresh generation, rejects stale requests, and preserves the original state when validation fails |
+| A document, table, or code sample looks complete until someone opens or runs it | Check the final artifact in proportion to risk and report what remains unverified |
 
-[Installation and rollback (ZH)](v3.0.0/README.md) · [Release notes (ZH)](v3.0.0/RELEASE_NOTES.md) · [SHA-256](v3.0.0/dist/SHA256SUMS.txt)
+## 3. Lite / Pro Editions
 
-For a Codex project, place the complete extracted skill directory under `.agents/skills/` and invoke `$meta-prompt-lite` or `$meta-prompt-pro`. Lite supports implicit invocation. Pro requires explicit selection. During clarification, `按推荐` accepts the suggested option. Pro then presents the current plan and waits for explicit approval before execution.
+| Capability | Lite | Pro |
+| --- | --- | --- |
+| Invocation | Implicit invocation is enabled. You can also use `$meta-prompt-lite` | Use `$meta-prompt-pro` or explicitly agree to upgrade from Lite |
+| Typical work | Well-defined everyday tasks or requests with a few decisive gaps | Constrained scheduling, engineering verification, data recovery, or work with strict approval needs |
+| Planning and approval | Proceeds directly on clear, authorized, low-risk work. Submits a plan for major trade-offs or high-risk actions | Presents a plan for each task and waits for explicit approval of that plan |
+| Verification | Uses the smallest check that resolves the relevant risk | Uses references and local tools as needed to verify evidence, limits, and recovery behavior |
 
-[Previous version 2.5.0](v2.5/README.md)
+## 4. Workflow Example
+
+> **You:** Turn these group-presentation requirements into a peer review form. The teacher will tally the results after class.
+>
+> ❓ **Q1 · Format** Would you prefer a one-page printed checklist or an editable spreadsheet? The format affects how reviewers fill it in and how the teacher collates responses.  
+> ➡️ **Recommendation** Use an editable spreadsheet for easier collation. Reply `按推荐` to accept it.
+>
+> **You:** 按推荐
+
+Lite can prepare and verify the form once the use case, content, and permissions are clear. Pro first presents the preparation and verification plan, then waits for approval.
+
+## 5. Quick Start & Verification
+
+Extract the selected installer. For a Codex project, place the complete skill directory under `.agents/skills/` and invoke it by name. If you already have a skill with the same name, follow the [migration instructions (ZH)](v3.0.0/README.md).
+
+Version 3.0.0 passed **36 local tests**. Its packages also passed independent extraction, rebuild, and SHA-256 verification. The model pilots covered Lite recovery across instances and Pro's clarification card followed by a separate approval request. See the [release notes (ZH)](https://github.com/75032511/Meta-Prompt/releases/tag/v3.0.0) for test scope.
+
+
 
 <details>
 <summary>Expand the original 2.5.0 overview</summary>

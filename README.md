@@ -1,20 +1,66 @@
 # Meta-Prompt · 元提示词
 
-**当前版本 3.0.0** · [English](README.en.md) · [MIT](LICENSE)
+**目标驱动型 AI 协作技能**  
+*Goal-Driven Agent Collaboration*
 
-Meta-Prompt 是一套 Agent Skill，用于澄清实际用途、安排执行计划和核对交付结果。任务明确时选 Lite。复杂工程、状态恢复或需要明确批准的交付用 Pro。
+从一句自然语言需求开始，查清影响结果的事实，用问答卡片确认关键取舍，再交付可以核对的成果。
 
-| 下载 | 适用场景 |
+[![版本 3.0.0](https://img.shields.io/badge/version-3.0.0-blue)](https://github.com/75032511/Meta-Prompt/releases/tag/v3.0.0)
+[![MIT 许可证](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![Lite 与 Pro](https://img.shields.io/badge/editions-Lite%20%7C%20Pro-6554C0)](v3.0.0/README.md)
+
+**简体中文** | [English](README.en.md)
+
+[安装与回退](v3.0.0/README.md) · [发布说明](https://github.com/75032511/Meta-Prompt/releases/tag/v3.0.0) · [2.5.0 历史版本](v2.5/README.md)
+
+**快速下载**  
+[Lite](https://github.com/75032511/Meta-Prompt/releases/download/v3.0.0/Meta-Prompt-3.0.0-Lite.zip) · [Pro](https://github.com/75032511/Meta-Prompt/releases/download/v3.0.0/Meta-Prompt-3.0.0-Pro.zip) · [Full 双版本包](https://github.com/75032511/Meta-Prompt/releases/download/v3.0.0/Meta-Prompt-3.0.0-Full.zip) · [SHA-256 校验清单](https://github.com/75032511/Meta-Prompt/releases/download/v3.0.0/SHA256SUMS.txt)
+
+---
+
+## 一、项目简介 | Introduction
+
+Meta-Prompt 是一套中文 Agent Skill，适用于从需求澄清到交付核验的协作过程。用户可以直接说明目标和已有材料。助手先查明能从资料和环境核实的内容，只对会改变方案或成品的缺口提问。
+
+3.0.0 提供 **Lite（轻量版）** 和 **Pro（专业版）** 两套独立技能。日常办公、学习和开发可以从 Lite 开始，复杂资源约束、数据恢复或需要严格审批的工作可点名 Pro。Full 包含两套技能的安装目录。
+
+## 二、它解决什么问题 | Motivation
+
+| 实际痛点 | 3.0.0 的做法 |
 | --- | --- |
-| [Lite](v3.0.0/dist/Meta-Prompt-3.0.0-Lite.zip?raw=true) | 日常、学习、办公与开发 |
-| [Pro](v3.0.0/dist/Meta-Prompt-3.0.0-Pro.zip?raw=true) | 逐任务请批、按需读取参考和使用验证工具 |
-| [Full 双版本包](v3.0.0/dist/Meta-Prompt-3.0.0-Full.zip?raw=true) | 同时提供 Lite 和 Pro |
+| 提供了素材，交来的格式却不适用 | 先问清具体使用场景，再确认会影响交付的要求 |
+| 问题分散在多轮里，采纳一个选项还得重述要求 | 互不依赖的缺口可同轮提问，有依据时用 `❓ Q1` 和 `➡️ 推荐` 呈现选择，支持回复「按推荐」 |
+| 澄清阶段选定了方向，执行却尚未获批 | Pro 提交当前任务的计划，等待独立的明确批准 |
+| 备份恢复成功后，旧请求仍可能被重新执行 | 将新代次及旧请求拒绝纳入恢复验收，并检查失败时原状态是否保留 |
+| 文档、表格或代码看起来完整，打开或运行才发现问题 | 按风险检查最终成品，记录验收证据和未验证事项 |
 
-[安装与回退](v3.0.0/README.md) · [发布说明](v3.0.0/RELEASE_NOTES.md) · [SHA-256](v3.0.0/dist/SHA256SUMS.txt)
+## 三、Lite / Pro 双版本 | Editions
 
-在 Codex 项目中，将解压出的完整技能目录放到 `.agents/skills/`，用 `$meta-prompt-lite` 或 `$meta-prompt-pro` 点名。Lite 可隐式触发，Pro 需明确选择。澄清时可以回复「按推荐」。采用推荐方案后，Pro 会提交当前任务的计划并等待明确批准。
+| 比较项 | Lite | Pro |
+| --- | --- | --- |
+| 调用 | 可隐式触发，也可点名 `$meta-prompt-lite` | 点名 `$meta-prompt-pro`，或明确同意从 Lite 升级 |
+| 适合的工作 | 明确的日常任务，或少量关键澄清即可推进的交付 | 多约束排程、工程验证、状态恢复和需要逐任务审批的交付 |
+| 计划与批准 | 明确、低风险且已授权时直接处理，重大取舍或高风险操作先提交计划 | 逐任务提交计划，获得当前计划的明确批准后执行 |
+| 核验方式 | 按任务选择最小必要检查 | 按风险查看参考和本地工具，核对证据、边界及失败恢复 |
 
-[2.5.0 历史版本](v2.5/README.md)
+## 四、一次协作示例 | Workflow
+
+> **你**：帮我把小组展示的评分要求整理成互评表。老师需要在课后汇总。
+>
+> ❓ **Q1 · 交付格式** 用一页打印清单，还是用可编辑表格？格式会影响现场填写和课后汇总。  
+> ➡️ **推荐** 用可编辑表格，便于汇总各组结果。回复「按推荐」即可。
+>
+> **你**：按推荐
+
+Lite 在用途、内容和授权都明确时继续制作并核对成品。Pro 会先提交制作与验收计划，等你明确批准后再执行。
+
+## 五、快速上手与验收 | Quick Start & Verification
+
+解压选定的安装包。在 Codex 项目中，将完整的技能目录放到 `.agents/skills/` 后按名称调用。已有同名技能时，先按[迁移说明](v3.0.0/README.md)处理旧目录。
+
+3.0.0 通过了 **36 项本地测试**，安装包也通过独立解压重建和 SHA-256 核验。修订阶段的实际模型小测覆盖 Lite 跨实例恢复，以及 Pro 卡片排版和「按推荐」后的单独请批。测试边界见[正式发布说明](https://github.com/75032511/Meta-Prompt/releases/tag/v3.0.0)。
+
+
 
 <details>
 <summary>展开 2.5.0 的原首页说明</summary>
