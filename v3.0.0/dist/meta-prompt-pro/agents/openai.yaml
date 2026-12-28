@@ -1,0 +1,5 @@
+interface:
+  display_name: "Meta-Prompt Pro · 3.0.0"
+  short_description: "逐任务确认计划，按需查证，复核项目依据、工程边界与最终文件。"
+policy:
+  allow_implicit_invocation: false

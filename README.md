@@ -1,5 +1,26 @@
 # Meta-Prompt · 元提示词
 
+**当前版本 3.0.0** · [English](README.en.md) · [MIT](LICENSE)
+
+Meta-Prompt 是一套 Agent Skill，用于澄清实际用途、安排执行计划和核对交付结果。任务明确时选 Lite。复杂工程、状态恢复或需要明确批准的交付用 Pro。
+
+| 下载 | 适用场景 |
+| --- | --- |
+| [Lite](v3.0.0/dist/Meta-Prompt-3.0.0-Lite.zip?raw=true) | 日常、学习、办公与开发 |
+| [Pro](v3.0.0/dist/Meta-Prompt-3.0.0-Pro.zip?raw=true) | 逐任务请批、按需读取参考和使用验证工具 |
+| [Full 双版本包](v3.0.0/dist/Meta-Prompt-3.0.0-Full.zip?raw=true) | 同时提供 Lite 和 Pro |
+
+[安装与回退](v3.0.0/README.md) · [发布说明](v3.0.0/RELEASE_NOTES.md) · [SHA-256](v3.0.0/dist/SHA256SUMS.txt)
+
+在 Codex 项目中，将解压出的完整技能目录放到 `.agents/skills/`，用 `$meta-prompt-lite` 或 `$meta-prompt-pro` 点名。Lite 可隐式触发，Pro 需明确选择。澄清时可以回复「按推荐」。采用推荐方案后，Pro 会提交当前任务的计划并等待明确批准。
+
+[2.5.0 历史版本](v2.5/README.md)
+
+<details>
+<summary>展开 2.5.0 的原首页说明</summary>
+
+# Meta-Prompt · 元提示词
+
 **目标驱动型自适应 AI 自主协作框架**  
 *Goal-Driven Adaptive Agent Framework*
 
@@ -527,3 +548,5 @@ Meta-Prompt 希望把需求挖掘、风险压测、交付设计与验收核查�
 让用户说出想法，让 AI 把想法变成经过验证的成果。
 
 **Less Prompting, More Intelligence.**
+
+</details>

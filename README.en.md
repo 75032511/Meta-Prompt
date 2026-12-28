@@ -1,5 +1,26 @@
 # Meta-Prompt
 
+**Current version 3.0.0** · [简体中文](README.md) · [MIT](LICENSE)
+
+Meta-Prompt provides two Agent Skills for clarifying how a result will be used, planning its delivery, and checking the outcome. Use Lite for everyday work and Pro for work that benefits from explicit approval and scoped verification.
+
+| Download | Use |
+| --- | --- |
+| [Lite](v3.0.0/dist/Meta-Prompt-3.0.0-Lite.zip?raw=true) | Everyday, learning, office, and development tasks |
+| [Pro](v3.0.0/dist/Meta-Prompt-3.0.0-Pro.zip?raw=true) | Per-task approval, on-demand references, and verification tools |
+| [Full](v3.0.0/dist/Meta-Prompt-3.0.0-Full.zip?raw=true) | Both skills |
+
+[Installation and rollback (ZH)](v3.0.0/README.md) · [Release notes (ZH)](v3.0.0/RELEASE_NOTES.md) · [SHA-256](v3.0.0/dist/SHA256SUMS.txt)
+
+For a Codex project, place the complete extracted skill directory under `.agents/skills/` and invoke `$meta-prompt-lite` or `$meta-prompt-pro`. Lite supports implicit invocation. Pro requires explicit selection. During clarification, `按推荐` accepts the suggested option. Pro then presents the current plan and waits for explicit approval before execution.
+
+[Previous version 2.5.0](v2.5/README.md)
+
+<details>
+<summary>Expand the original 2.5.0 overview</summary>
+
+# Meta-Prompt
+
 **Goal-Driven Adaptive Agent Framework**  
 *Turn rough natural-language intent into clarified decisions, stress-tested plans, and verified outcomes.*
 
@@ -435,3 +456,5 @@ The real payoff of prompt engineering isn't turning everyone into a prompt-synta
 Leave intent, trade-offs, and key approvals to humans. Shift elicitation, stress-testing, output design, and verification onto AI.
 
 **Less Prompting, More Intelligence.**
+
+</details>
